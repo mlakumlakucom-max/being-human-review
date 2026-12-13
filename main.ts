@@ -13,8 +13,8 @@ if (chars < 1 || chars > 180) {
 if (words > 25) {
   throw new Error(`Entry must be 25 words or fewer, got ${words}`);
 }
-if (entry.includes("\n")) {
-  throw new Error("Entry must be a single line");
+if (entry.includes("\n") || entry.includes("\r") || entry !== entry.trim()) {
+  throw new Error("Entry must be a single line without surrounding whitespace");
 }
 if (!/[★☆]{5}$/.test(entry)) {
   throw new Error("Entry must close with a five-symbol star rating");
